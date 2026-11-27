@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>なごやのぼうさい</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+    <header>
+        <h1>なごやのぼうさい.</h1>
+        <nav>
+            <a href="#map">マップ</a>
+            <a href="#data">地域データ</a>
+            <a href="#about">このサイトについて</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="eyebrow">NAGOYA LOCAL INFORMATION</p>
+            <h2>いつもの街に、<br>もしもの備えを。</h2>
+            <p>地域を知ることから、防災を考える。</p>
+            <a href="#map" class="main-button">地域のマップを見る →</a>
+        </section>
+
+        <section id="map" class="content-section">
+            <p class="eyebrow">EXPLORE</p>
+            <h2>地域を知る</h2>
+            <p>街の施設や防災スポットを地図から探してみよう。</p>
+           <div id="map"></div>
+        </section>
+
+        <section id="data" class="content-section">
+            <p class="eyebrow">LOCAL DATA</p>
+            <h2>数字から街を見る</h2>
+            <p>人口・避難所・備蓄状況など、地域の特徴をデータで紹介します。</p>
+        </section>
+
+        <section id="about" class="content-section">
+            <p class="eyebrow">ABOUT</p>
+            <h2>このサイトについて</h2>
+            <p>大学生の視点から、名古屋の地域情報や防災について調べ、発信しています。</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>なごやのぼうさい.</p>
+        <small>地域を知ることから、防災を考える。</small>
+    </footer>
+
+   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
