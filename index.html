@@ -30,7 +30,14 @@
             <p class="eyebrow">EXPLORE</p>
             <h2>地域を知る</h2>
             <p>街の施設や防災スポットを地図から探してみよう。</p>
-           <div id="map"></div>
+           <div class="map-controls">
+    <button onclick="showCategory('all')">すべて</button>
+    <button onclick="showCategory('aed')">AED</button>
+    <button onclick="showCategory('shelter')">避難所</button>
+    <button onclick="showCategory('water')">給水スポット</button>
+</div>
+
+<div id="map"></div>
         </section>
 
         <section id="data" class="content-section">
@@ -47,7 +54,7 @@
     </main>
 
     <footer>
-        <p>なごやのぼうさい.</p>
+        <p>ちいきのぼうさい</p>
         <small>地域を知ることから、防災を考える。</small>
     </footer>
 
