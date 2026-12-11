@@ -34,12 +34,12 @@
                 <button type="button" class="active" data-category="all" aria-pressed="true">すべて</button>
                 <button type="button" data-category="landmark" aria-pressed="false">見どころ</button>
                 <button type="button" data-category="aed" aria-pressed="false">AED</button>
-                <button type="button" data-category="shelter" aria-pressed="false">避難所</button>
+                <button type="button" data-category="shelter" aria-pressed="false">避難場所</button>
                 <button type="button" data-category="water" aria-pressed="false">給水スポット</button>
             </div>
             <p id="map-status" class="map-status" aria-live="polite"></p>
             <div id="map"></div>
-            <p class="map-note">※掲載スポットは確認中のテストデータです。実際の避難・AED・給水情報は、自治体の公式案内を確認してください。</p>
+            <p class="map-note">※避難場所は岡崎市「指定緊急避難場所一覧」（2025年4月1日時点）に基づきます。AED・給水スポットは確認中のテストデータです。実際の避難情報は自治体の公式案内を確認してください。</p>
         </section>
 
         <section id="data" class="content-section">
@@ -61,6 +61,7 @@
     </footer>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="shelter-data.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

@@ -37,27 +37,6 @@ const spots = [
         label: 'AED'
     },
     {
-        name: '岡崎市民会館',
-        category: 'shelter',
-        coordinates: [34.9507, 137.1685],
-        description: '一時避難先として指定される場合がある公共施設です。',
-        label: '避難'
-    },
-    {
-        name: '竜美丘公園',
-        category: 'shelter',
-        coordinates: [34.9118, 137.1612],
-        description: '広域避難場所として利用できる公園です。',
-        label: '避難'
-    },
-    {
-        name: '岡崎中央総合公園',
-        category: 'shelter',
-        coordinates: [34.9169, 137.1325],
-        description: '災害時に避難や情報収集に利用できる広い公園です。',
-        label: '避難'
-    },
-    {
         name: '岡崎市立中央図書館',
         category: 'water',
         coordinates: [34.9447, 137.1518],
@@ -73,11 +52,14 @@ const spots = [
     }
 ];
 
+// shelter-data.js に入っている岡崎市の指定緊急避難場所110件を追加する
+spots.push(...shelterSpots);
+
 const categoryNames = {
     all: 'すべて',
     landmark: '見どころ',
     aed: 'AED',
-    shelter: '避難所',
+    shelter: '避難場所',
     water: '給水スポット'
 };
 
