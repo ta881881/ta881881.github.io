@@ -9,32 +9,11 @@ const spots = [
         label: '駅'
     },
     {
-        name: '岡崎公園',
-        category: 'landmark',
-        coordinates: [34.9545, 137.1589],
-        description: '岡崎城や龍城堀を中心に散策できる公園です。',
-        label: '公園'
-    },
-    {
         name: '康生通り',
         category: 'landmark',
         coordinates: [34.9561, 137.1702],
         description: '歴史的な町並みが残る岡崎のにぎわいスポット。',
         label: '街'
-    },
-    {
-        name: '岡崎市立中央図書館',
-        category: 'water',
-        coordinates: [34.9447, 137.1518],
-        description: '災害時の給水情報は自治体の案内を確認してください。',
-        label: '給水'
-    },
-    {
-        name: '岡崎市役所給水情報窓口',
-        category: 'water',
-        coordinates: [34.9537, 137.1742],
-        description: '給水の実施有無や場所は市からの案内を確認してください。',
-        label: '給水'
     }
 ];
 
@@ -44,9 +23,16 @@ spots.push(...shelterSpots);
 // aed-data.js に入っている愛知県「あいちAEDマップ」の岡崎市分67件を追加する
 spots.push(...aedSpots);
 
+// water-data.js に入っている給水スポット8件（日常の無料給水機3件＋災害時の応急給水先5件）を追加する
+spots.push(...waterSpots);
+
+// park-data.js に入っている主要公園15件を追加する
+spots.push(...parkSpots);
+
 const categoryNames = {
     all: 'すべて',
     landmark: '見どころ',
+    park: '公園',
     aed: 'AED',
     shelter: '避難場所',
     water: '給水スポット'
@@ -54,6 +40,7 @@ const categoryNames = {
 
 const categoryColors = {
     landmark: '#355B43',
+    park: '#7A9B3F',
     aed: '#C44B50',
     shelter: '#C27B35',
     water: '#3978A8'

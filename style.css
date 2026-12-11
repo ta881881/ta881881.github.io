@@ -1,243 +1,71 @@
-/* 基本設定 */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ちいきのぼうさい</title>
+    <link rel="stylesheet" href="style.css?v=20261211b">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
 
-html {
-    scroll-behavior: smooth;
-}
+    <header>
+        <h1>ちいきのぼうさい.</h1>
+        <nav>
+            <a href="#map-section">マップ</a>
+            <a href="#data">地域データ</a>
+            <a href="#about">このサイトについて</a>
+        </nav>
+    </header>
 
-body {
-    font-family: "Noto Sans JP", sans-serif;
-    background-color: #F7F8F5;
-    color: #26352C;
-    line-height: 1.8;
-}
+    <main>
+        <section class="hero">
+            <p class="eyebrow">LOCAL INFORMATION</p>
+            <h2>いつもの街に、<br>もしもの備えを。</h2>
+            <p>地域を知ることから、防災を考える。</p>
+            <a href="#map-section" class="main-button">地域のマップを見る →</a>
+        </section>
 
-/* ヘッダー */
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 8%;
-    background-color: #FFFFFF;
-}
+        <section id="map-section" class="content-section">
+            <p class="eyebrow">EXPLORE</p>
+            <h2>地域を知る</h2>
+            <p>街の施設や防災スポットを地図から探してみよう。</p>
+            <div class="map-controls" aria-label="スポットの絞り込み">
+                <button type="button" class="active" data-category="all" aria-pressed="true">すべて</button>
+                <button type="button" data-category="landmark" aria-pressed="false">見どころ</button>
+                <button type="button" data-category="park" aria-pressed="false">公園</button>
+                <button type="button" data-category="aed" aria-pressed="false">AED</button>
+                <button type="button" data-category="shelter" aria-pressed="false">避難場所</button>
+                <button type="button" data-category="water" aria-pressed="false">給水スポット</button>
+            </div>
+            <p id="map-status" class="map-status" aria-live="polite"></p>
+            <div id="map"></div>
+            <p class="map-note">※避難場所は岡崎市「指定緊急避難場所一覧」（2025年4月1日時点）、AEDは愛知県「あいちAEDマップ」（2026年12月11日取得）に基づきます。給水スポットは岡崎市「給水スポット設置事業」と愛知県「応急給水支援設備による応急給水先一覧表」、公園は岡崎市「岡崎市の公園」などに基づきます。実際の避難・AED・給水情報は、自治体の公式案内を確認してください。</p>
+        </section>
 
-header h1 {
-    font-size: 22px;
-    letter-spacing: 1px;
-}
+        <section id="data" class="content-section">
+            <p class="eyebrow">LOCAL DATA</p>
+            <h2>数字から街を見る</h2>
+            <p>人口・避難所・備蓄状況など、地域の特徴をデータで紹介します。</p>
+        </section>
 
-nav {
-    display: flex;
-    gap: 30px;
-}
+        <section id="about" class="content-section">
+            <p class="eyebrow">ABOUT</p>
+            <h2>このサイトについて</h2>
+            <p>大学生の視点から、地域情報や防災について調べ、発信しています。</p>
+        </section>
+    </main>
 
-nav a {
-    color: #526158;
-    text-decoration: none;
-    font-size: 14px;
-}
+    <footer>
+        <p>ちいきのぼうさい</p>
+        <small>地域を知ることから、防災を考える。</small>
+    </footer>
 
-/* メインビジュアル */
-.hero {
-    padding: 110px 12%;
-    background-color: #E8EEE7;
-}
-
-.eyebrow {
-    color: #62816A;
-    font-size: 12px;
-    letter-spacing: 2px;
-    font-weight: bold;
-}
-
-.hero h2 {
-    font-size: clamp(32px, 5vw, 54px);
-    line-height: 1.5;
-    margin: 22px 0;
-    letter-spacing: 2px;
-}
-
-.hero p {
-    color: #59675E;
-}
-
-.main-button {
-    display: inline-block;
-    margin-top: 30px;
-    padding: 13px 28px;
-    background-color: #355B43;
-    color: white;
-    text-decoration: none;
-    border-radius: 4px;
-    transition: 0.3s;
-}
-
-.main-button:hover {
-    background-color: #243F2E;
-}
-
-/* 各コンテンツ */
-.content-section {
-    padding: 85px 12%;
-}
-
-.content-section h2 {
-    font-size: 30px;
-    margin: 10px 0 18px;
-}
-
-.content-section > p:last-of-type {
-    color: #647168;
-}
-
-/* マップ部分 */
-.map-placeholder {
-    margin-top: 30px;
-    min-height: 260px;
-    background-color: #E4EAE2;
-    border: 1px solid #D4DED3;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    color: #526B56;
-}
-
-.map-placeholder p {
-    font-size: 35px;
-    font-weight: bold;
-    letter-spacing: 4px;
-}
-
-.map-placeholder span {
-    font-size: 13px;
-}
-
-/* フッター */
-footer {
-    padding: 40px 12%;
-    background-color: #263C30;
-    color: white;
-}
-
-footer p {
-    font-size: 20px;
-    font-weight: bold;
-}
-
-footer small {
-    color: #C5D2C7;
-}
-
-/* スマートフォン対応 */
-@media (max-width: 650px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
-        padding: 20px;
-    }
-
-    nav {
-        gap: 16px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .hero {
-        padding: 75px 8%;
-    }
-
-    .content-section {
-        padding: 60px 8%;
-    }
-}
-/* 実際の地図 */
-/* 実際の地図 */
-#map {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 21 / 9;
-    min-height: 420px;
-    max-height: 650px;
-    margin-top: 30px;
-    border-radius: 8px;
-    z-index: 1;
-}/* 地図の切り替えボタン */
-.map-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 25px;
-    margin-bottom: 15px;
-}
-
-.map-controls button {
-    padding: 10px 20px;
-    border: 1px solid #D4DED3;
-    background-color: white;
-    color: #355B43;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-.map-controls button:hover {
-    background-color: #E8EEE7;
-}
-
-.map-controls button.active {
-    border-color: #355B43;
-    background-color: #355B43;
-    color: white;
-}
-
-.map-status {
-    margin: 8px 0 12px;
-    color: #647168;
-    font-size: 14px;
-}
-
-.custom-map-marker {
-    background: transparent;
-    border: none;
-}
-
-.custom-map-marker span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    border: 3px solid white;
-    border-radius: 50% 50% 50% 8px;
-    box-shadow: 0 3px 8px rgba(38, 53, 44, 0.35);
-    color: white;
-    font-size: 11px;
-    font-weight: bold;
-    transform: rotate(-45deg);
-}
-
-.custom-map-marker span {
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-}
-
-.custom-map-marker b {
-    display: block;
-    line-height: 1;
-    transform: rotate(45deg);
-}
-
-.spot-popup strong {
-    color: #26352C;
-    font-size: 15px;
-}
-
-.spot-popup p {
-    margin: 4px 0 0;
-    color: #59675E;
-    line-height: 1.6;
-}
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="shelter-data.js?v=20261211b"></script>
+    <script src="aed-data.js?v=20261211b"></script>
+    <script src="water-data.js?v=20261211b"></script>
+    <script src="park-data.js?v=20261211b"></script>
+    <script src="script.js?v=20261211b"></script>
+</body>
+</html>
