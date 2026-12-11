@@ -23,20 +23,6 @@ const spots = [
         label: '街'
     },
     {
-        name: '岡崎市役所',
-        category: 'aed',
-        coordinates: [34.9537, 137.1742],
-        description: '市役所でAEDを確認できます。緊急時は119番へ。',
-        label: 'AED'
-    },
-    {
-        name: '岡崎公園体育館',
-        category: 'aed',
-        coordinates: [34.9529, 137.1611],
-        description: '体育館内にAEDを設置している可能性があります。利用前に館内で確認してください。',
-        label: 'AED'
-    },
-    {
         name: '岡崎市立中央図書館',
         category: 'water',
         coordinates: [34.9447, 137.1518],
@@ -54,6 +40,9 @@ const spots = [
 
 // shelter-data.js に入っている岡崎市の指定緊急避難場所110件を追加する
 spots.push(...shelterSpots);
+
+// aed-data.js に入っている愛知県「あいちAEDマップ」の岡崎市分67件を追加する
+spots.push(...aedSpots);
 
 const categoryNames = {
     all: 'すべて',

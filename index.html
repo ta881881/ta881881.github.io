@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ちいきのぼうさい</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261211">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
@@ -39,7 +39,7 @@
             </div>
             <p id="map-status" class="map-status" aria-live="polite"></p>
             <div id="map"></div>
-            <p class="map-note">※避難場所は岡崎市「指定緊急避難場所一覧」（2025年4月1日時点）に基づきます。AED・給水スポットは確認中のテストデータです。実際の避難情報は自治体の公式案内を確認してください。</p>
+            <p class="map-note">※避難場所は岡崎市「指定緊急避難場所一覧」（2025年4月1日時点）、AEDは愛知県「あいちAEDマップ」（2026年12月11日取得）に基づきます。給水スポットは確認中のテストデータです。実際の避難・AED・給水情報は、自治体の公式案内を確認してください。</p>
         </section>
 
         <section id="data" class="content-section">
@@ -61,7 +61,8 @@
     </footer>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="shelter-data.js"></script>
-    <script src="script.js"></script>
+    <script src="shelter-data.js?v=20261211"></script>
+    <script src="aed-data.js?v=20261211"></script>
+    <script src="script.js?v=20261211"></script>
 </body>
 </html>
