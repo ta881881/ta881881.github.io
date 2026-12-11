@@ -188,3 +188,56 @@ footer small {
 .map-controls button:hover {
     background-color: #E8EEE7;
 }
+
+.map-controls button.active {
+    border-color: #355B43;
+    background-color: #355B43;
+    color: white;
+}
+
+.map-status {
+    margin: 8px 0 12px;
+    color: #647168;
+    font-size: 14px;
+}
+
+.custom-map-marker {
+    background: transparent;
+    border: none;
+}
+
+.custom-map-marker span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 3px solid white;
+    border-radius: 50% 50% 50% 8px;
+    box-shadow: 0 3px 8px rgba(38, 53, 44, 0.35);
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    transform: rotate(-45deg);
+}
+
+.custom-map-marker span {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.custom-map-marker b {
+    display: block;
+    line-height: 1;
+    transform: rotate(45deg);
+}
+
+.spot-popup strong {
+    color: #26352C;
+    font-size: 15px;
+}
+
+.spot-popup p {
+    margin: 4px 0 0;
+    color: #59675E;
+    line-height: 1.6;
+}

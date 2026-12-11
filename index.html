@@ -12,7 +12,7 @@
     <header>
         <h1>ちいきのぼうさい.</h1>
         <nav>
-            <a href="#map">マップ</a>
+            <a href="#map-section">マップ</a>
             <a href="#data">地域データ</a>
             <a href="#about">このサイトについて</a>
         </nav>
@@ -23,21 +23,23 @@
             <p class="eyebrow">LOCAL INFORMATION</p>
             <h2>いつもの街に、<br>もしもの備えを。</h2>
             <p>地域を知ることから、防災を考える。</p>
-            <a href="#map" class="main-button">地域のマップを見る →</a>
+            <a href="#map-section" class="main-button">地域のマップを見る →</a>
         </section>
 
-        <section id="map" class="content-section">
+        <section id="map-section" class="content-section">
             <p class="eyebrow">EXPLORE</p>
             <h2>地域を知る</h2>
             <p>街の施設や防災スポットを地図から探してみよう。</p>
-           <div class="map-controls">
-    <button onclick="showCategory('all')">すべて</button>
-    <button onclick="showCategory('aed')">AED</button>
-    <button onclick="showCategory('shelter')">避難所</button>
-    <button onclick="showCategory('water')">給水スポット</button>
-</div>
-
-<div id="map"></div>
+            <div class="map-controls" aria-label="スポットの絞り込み">
+                <button type="button" class="active" data-category="all" aria-pressed="true">すべて</button>
+                <button type="button" data-category="landmark" aria-pressed="false">見どころ</button>
+                <button type="button" data-category="aed" aria-pressed="false">AED</button>
+                <button type="button" data-category="shelter" aria-pressed="false">避難所</button>
+                <button type="button" data-category="water" aria-pressed="false">給水スポット</button>
+            </div>
+            <p id="map-status" class="map-status" aria-live="polite"></p>
+            <div id="map"></div>
+            <p class="map-note">※掲載スポットは確認中のテストデータです。実際の避難・AED・給水情報は、自治体の公式案内を確認してください。</p>
         </section>
 
         <section id="data" class="content-section">
@@ -58,7 +60,7 @@
         <small>地域を知ることから、防災を考える。</small>
     </footer>
 
-   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="script.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
